@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Proaso · Servicios para Discord</title>
+<meta name="claude:search" content="Página de servicios para hacer pedidos de servidores y bots de Discord con tres packs de precio. Se contacta por mensaje directo en Discord. Estilo oscuro con acentos morados, tipo landing de servicios gaming.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0e0d14;--card:#171525;--line:#2a2644;--text:#ecebf5;--muted:#9a97b5;--accent:#8b5cf6;--accent2:#a78bfa;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f5fb;--card:#fff;--line:#dedaf2;--text:#1b1830;--muted:#625e80}}
+:root[data-theme="dark"]{--bg:#0e0d14;--card:#171525;--line:#2a2644;--text:#ecebf5;--muted:#9a97b5}
+:root[data-theme="light"]{--bg:#f6f5fb;--card:#fff;--line:#dedaf2;--text:#1b1830;--muted:#625e80}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.tag{display:inline-block;font-size:12px;letter-spacing:.12em;color:var(--accent2);font-weight:700;margin-bottom:14px}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.1;margin:0 0 16px}
+h2{font-size:clamp(22px,4vw,32px);margin:0 0 8px}
+p{color:var(--muted);margin:0 0 16px}
+.hero{padding-top:72px;text-align:center}
+.hero p{max-width:560px;margin-inline:auto;font-size:17px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:13px 24px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--accent);cursor:pointer;font-size:15px;font-family:inherit}
+.btn.main{background:var(--accent);color:#fff}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn:hover{filter:brightness(1.12)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.card.hot{border-color:var(--accent)}
+.price{font-size:28px;font-weight:800;margin:6px 0 16px}
+.alt{color:var(--muted);font-size:14px;margin-bottom:16px}
+ul{padding:0;margin:0 0 20px;list-style:none;flex:1}
+li{padding:6px 0 6px 24px;position:relative;font-size:15px}
+li::before{content:"✓";position:absolute;left:0;color:var(--accent2);font-weight:700}
+.card .btn{text-align:center}
+.steps{counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.step::before{counter-increment:s;content:counter(s);display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;align-items:center;justify-content:center;margin-bottom:10px}
+.step b{display:block;margin-bottom:4px}
+.step span{color:var(--muted);font-size:15px}
+.contact{text-align:center}
+.user{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 20px;font-weight:700;font-size:18px;margin:6px 0 20px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 20px 40px;border-top:1px solid var(--line)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--accent);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;max-width:90%;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <span class="tag">SERVICIOS PARA DISCORD</span>
+  <h1>Tu servidor de Discord, listo para abrir</h1>
+  <p>Me encargo de montarlo todo: canales, roles, normas y bots configurados. Tú solo traes la comunidad.</p>
+  <p>Hola, soy Proaso 👋 Llevo años en equipos administrativos de servidores de rol.</p>
+  <div class="btns">
+    <a class="btn main" href="#packs">Ver packs</a>
+    <a class="btn ghost dm" href="#contacto">Contactar</a>
+  </div>
+</div></header>
+
+<section id="packs"><div class="wrap">
+  <h2>Elige tu pack</h2>
+  <p>Pago únicamente en Robux.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Pack Básico</h3>
+      <div class="price">600 Robux</div>
+      <ul><li>Estructura de canales y categorías</li><li>Roles básicos y permisos</li><li>Normas y canal de bienvenida</li><li>Bot de moderación básico</li></ul>
+      <a class="btn ghost dm" href="#contacto">Pedir Básico</a>
+    </div>
+    <div class="card hot">
+      <h3>Pack Rol</h3>
+      <div class="price">2.500 Robux</div>
+      <ul><li>Todo lo del Pack Básico</li><li>Bot de rol con creación de DNI</li><li>Sistema de verificación de entrada</li><li>Bot anti raid</li><li>Roles de trabajos y facciones</li></ul>
+      <a class="btn main dm" href="#contacto">Pedir Rol</a>
+    </div>
+    <div class="card">
+      <h3>Pack Completo</h3>
+      <div class="price">4.500 Robux</div>
+      <ul><li>Todo lo del Pack Rol</li><li>Bot de blacklist con ban automático</li><li>Servidor totalmente personalizado</li><li>Normas y conceptos de rol completos</li><li>Ajustes y soporte tras la entrega</li></ul>
+      <a class="btn ghost dm" href="#contacto">Pedir Completo</a>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Cómo funciona</h2>
+  <p>Tres pasos y tu pedido está en marcha.</p>
+  <div class="grid steps">
+    <div class="step"><b>Escríbeme</b><span>Cuéntame qué necesitas y elige tu pack.</span></div>
+    <div class="step"><b>Pagamos</b><span>En Robux, lo acordamos por Discord.</span></div>
+    <div class="step"><b>Entrega</b><span>Te dejo todo montado y funcionando.</span></div>
+  </div>
+</div></section>
+
+<section id="contacto" class="contact"><div class="wrap">
+  <h2>¿Hablamos?</h2>
+  <p>Escríbeme por mensaje directo en Discord y te respondo lo antes posible.</p>
+  <div class="user">proaso0426</div><br>
+  <a class="btn main dm" href="#contacto">Abrir mi DM en Discord</a>
+</div></section>
+
+<footer>© 2026 · Proaso · Servicios para Discord</footer>
+<div id="toast"></div>
+
+<script>
+// Para abrir el DM directamente, pon aquí tu ID numérico de Discord
+// (Ajustes > Avanzado > Modo desarrollador, clic derecho en tu perfil > Copiar ID de usuario)
+var DISCORD_ID = "";
+var DISCORD_USER = "proaso0426";
+
+function toast(msg){
+  var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");
+  setTimeout(function(){t.classList.remove("show")},3200);
+}
+function copyUser(){
+  try{ if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(DISCORD_USER);} }catch(e){}
+  return Promise.reject();
+}
+document.querySelectorAll("a.dm").forEach(function(a){
+  if(DISCORD_ID){ a.href="https://discord.com/users/"+DISCORD_ID; a.target="_blank"; a.rel="noopener"; return; }
+  a.addEventListener("click",function(e){
+    e.preventDefault();
+    copyUser().then(function(){toast("Usuario copiado: "+DISCORD_USER+". Pégalo en el buscador de Discord.");},
+                   function(){toast("Mi usuario de Discord es: "+DISCORD_USER);});
+    window.open("https://discord.com/app","_blank","noopener");
+  });
+});
+</script>
+</body>
+</html>
